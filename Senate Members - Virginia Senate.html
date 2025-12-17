@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)https://apps.senate.virginia.gov/Senator/index.php -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senate Members - Virginia Senate</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="./Senate Members - Virginia Senate_files/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./Senate Members - Virginia Senate_files/all.min.css">
+    <style>
+        :root {
+            --uva-blue: #232D4B;
+            --uva-orange: #FFC845;
+            --light-blue: #3498db;
+            --dark-gray: #2c3e50;
+            --light-gray: #ecf0f1;
+
+            /* Sidenav palette */
+            --nav-bg:#1f3443;
+            --section-bg:#223a4b;
+            --text:#ffffff;
+            --item-text:#e9eef2;
+            --item-hover:#2a475d;
+            --active-bg:#eaf5fb;
+            --active-text:#0c3750;
+            --active-accent:#0092CB;
+            --divider:#334d60;
+        }
+
+        body {
+            font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 100px; /* space for fixed navbar */
+        }
+
+        .bg-uva { background-color: var(--uva-blue); }
+        .text-uva { color: var(--uva-blue); }
+        .btn-uva { background-color: var(--uva-blue); color: white; }
+        .btn-uva:hover { background-color: var(--uva-orange); color: white; }
+
+        /* Navbar */
+        .navbar{
+            padding:.5rem 1rem; min-height:100px;
+            background-color: rgba(35,45,75,.7)!important;
+            backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+            position:fixed; top:0; width:100%; z-index:1030;
+            border-bottom:1px solid rgba(255,255,255,.1)!important;
+            transition: background-color .3s ease;
+        }
+        .navbar-brand{ display:flex; align-items:center; }
+        .navbar-dark .navbar-nav .nav-link{ color:rgba(255,255,255,.9); font-weight:500; padding:1rem .8rem; }
+        .navbar-dark .navbar-nav .nav-link:hover{ color:var(--uva-blue); background-color:var(--uva-orange)!important; border-radius:5px; }
+
+        /* Dropdowns */
+        .navbar-dark .navbar-nav .dropdown-menu{
+            background:#fff; border:none; border-radius:.25rem; box-shadow:0 4px 15px rgba(0,0,0,.15); padding:.5rem 0; margin-top:0;
+        }
+        .navbar-dark .navbar-nav .dropdown-item{ color:var(--uva-blue); padding:10px 20px; font-weight:500; transition:.2s; border-radius:4px; margin:0 5px; }
+        .navbar-dark .navbar-nav .dropdown-item:hover,
+        .navbar-dark .navbar-nav .dropdown-item:focus{ background:var(--active-bg); color:var(--active-accent); }
+        .navbar-dark .navbar-nav .dropdown-divider{ border-top:1px solid var(--divider); margin:.5rem 0; }
+        .navbar-dark .navbar-nav .nav-link.dropdown-toggle:hover{ background:rgba(255,255,255,.15); }
+        .navbar-nav .dropdown:hover .dropdown-menu{ display:block; margin-top:0; }
+
+        /* Hero */
+        .hero-section{
+            background: linear-gradient(rgba(35,45,75,.8), rgba(35,45,75,.8)), url('https://vga.virginia.gov/wp-content/uploads/2025/10/Subsection-2-scaled-1.png');
+            background-size:cover; background-position:center; color:#fff; padding:6rem 0 4rem;
+            margin:-100px 0 2rem; position:relative; z-index:1; font-family:'Libre Baskerville', serif;
+        }
+
+        .section-title{ border-bottom:2px solid var(--uva-orange); padding-bottom:.5rem; margin-bottom:1.5rem; font-weight:700; }
+
+        /* Cards (list items) */
+        .card{ border:none; border-radius:.0rem; overflow:hidden; box-shadow:0 4px 6px rgba(0,0,0,.1); transition: transform .3s ease; margin-bottom:1.25rem; }
+        .card:hover{ transform: translateY(-4px); }
+        .card-title{ color:var(--uva-blue); font-weight:700; }
+
+        /* Senator card specifics */
+        .senator-card .senator-photo{
+            width:100%; height:100%;
+            object-fit:cover;
+            min-height:220px; /* ensures a nice tall photo on shorter bios */
+            background:#f2f2f2;
+        }
+        .senator-chip{
+            background:var(--active-bg);
+            color:var(--active-text);
+            border:1px solid #d7eaf4;
+            border-radius:999px;
+            padding:.2rem .6rem;
+            font-size:.85rem;
+            font-weight:600;
+        }
+        .senator-meta{ font-size:.95rem; }
+        .senator-meta a{ text-decoration:none; }
+        .senator-meta a:hover{ text-decoration:underline; }
+
+        /* Breadcrumb */
+        .breadcrumb{ background:transparent; padding:.5rem 0; }
+        .breadcrumb-item.active{ color:var(--uva-blue); font-weight:500; }
+
+        /* Sticky sidenav */
+        .sidebar-sticky-wrapper{ position:relative; }
+        .sidebar-sticky{
+            position:sticky; top:120px; z-index:1020; transition: top .3s ease;
+            max-height: calc(100vh - 140px); overflow-y:auto;
+        }
+        .sidebar-sticky::-webkit-scrollbar{ width:6px; }
+        .sidebar-sticky::-webkit-scrollbar-track{ background:#f1f1f1; border-radius:10px; }
+        .sidebar-sticky::-webkit-scrollbar-thumb{ background:#888; border-radius:10px; }
+        .sidebar-sticky::-webkit-scrollbar-thumb:hover{ background:#555; }
+
+        /* Accordion sidenav */
+        .accordion-sidenav{ width:100%; background:var(--nav-bg); overflow:hidden; box-shadow:0 4px 6px rgba(0,0,0,.1); margin-bottom:1.5rem; }
+        .accordionButton{ background:var(--section-bg); color:var(--text); padding:14px 16px; cursor:pointer; border-top:1px solid var(--divider); font-weight:500; position:relative; transition: background-color .3s; }
+        .accordionButton:first-child{ border-top:none; }
+        .accordionButton:hover{ background:var(--active-accent); }
+        .accordionButton.active{ background:var(--active-bg); color:var(--active-accent); border-left:4px solid var(--active-accent); }
+        .accordionButton::after{ content:'\f107'; font-family:'Font Awesome 6 Free'; font-weight:900; position:absolute; right:16px; transition:transform .3s; }
+        .accordionButton.active::after{ transform:rotate(180deg); }
+        .accordionContent{ background:#fff; overflow:hidden; transition:max-height .3s ease-out; max-height:0; }
+        .accordionContent nav{ padding:10px 0; }
+        .accordionContent a{ display:block; padding:10px 16px 10px 30px; text-decoration:none; color:darkslategrey; font-weight:400; transition:.2s; }
+        .accordionContent a:hover{ background:var(--active-bg); color:var(--active-accent); }
+        .accordionContent a.current-menu-item{ background:var(--active-accent); color:#fff; }
+
+        .footer{ background-color:#0b5966; color:#fff; padding:3rem 0 1.5rem; }
+        .footer a{ color:rgba(255,255,255,.8); text-decoration:none; }
+        .footer a:hover{ color:var(--uva-orange); }
+        .social-icons a{ display:inline-block; margin-right:15px; font-size:1.5rem; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="https://vga.virginia.gov/">
+                <img src="./Senate Members - Virginia Senate_files/vga-logomark.png" alt="Virginia General Assembly" height="80">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="https://apps.senate.virginia.gov/Senator/index.php#" role="button" data-bs-toggle="dropdown">VISIT</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/visit/getting-here-getting-in/">Getting Here &amp; Getting In</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/visit/guided-virtual-tours/">Guided &amp; Virtual Tours</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/visit/about-capitol/">About the Capital</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/visit/capitol-square/">Capital Square</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/visit/visiting/">Visiting</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/visit/capitol-foundation/">Capital Foundation</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="https://apps.senate.virginia.gov/Senator/index.php#" role="button" data-bs-toggle="dropdown">ENGAGE</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/engage/members-and-committees/">Members &amp; Committees</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/engage/meeting-calendars-schedules/">Meeting Calendars &amp; Schedules</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/engage/participation-public-comment/">Participation &amp; Public Comment</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/engage/visiting-gab/">GAB in Session</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/engage/live-streaming-archives/">Live Streaming &amp; Archives</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/engage/resources/">Resources</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="https://apps.senate.virginia.gov/Senator/index.php#" role="button" data-bs-toggle="dropdown">LEARN</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/learn/legislative-process/">Legislative Process</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/learn/glossary-legislative-terms/">Glossary &amp; Legislative Terms</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/learn/capitol-classroom/">Capital Classroom</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/learn/budget-process/">Budget Process</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/learn/redistricting/">Redistricting</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/learn/elections/">Elections</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="https://apps.senate.virginia.gov/Senator/index.php#" role="button" data-bs-toggle="dropdown">ABOUT</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/about/virginias-legislature/">Virginia's Legislature</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/about/house/">House</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/about/senate/">Senate</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/about/state-budget/">State Budget</a></li>
+                            <li><a class="dropdown-item" href="https://vga.virginia.gov/about/legislative-agencies/">Legislative Agencies</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero-section">
+        <div class="container text-center"><br>
+            <h1 class="display-4 fw-bold mb-4">Virginia Senate Members</h1>
+            <p class="lead mb-4">Meet the Senators who represent the Commonwealth of Virginia</p>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="container mb-5">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="https://vga.virginia.gov/">Home</a></li>
+                <li class="breadcrumb-item"><a href="https://apps.senate.virginia.gov/Senator/index.php">Senate</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Members</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <!-- Content -->
+            <div class="col-lg-9">
+                <h2 class="section-title">Senate Members Directory</h2>
+
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Click a name or “View Profile” to open the member's profile page.
+                </div>
+
+                
+                <!-- Cards list -->
+                <div class="senator-list">
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Aird13" alt="Photo of Lashrecse D. Aird" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S115">
+                                                Lashrecse D. Aird                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 13                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987513">(804) 698-7513</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8044527076">(804) 452-7076</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S115">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Bagby14" alt="Photo of Lamont Bagby" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S114">
+                                                Lamont Bagby                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 14                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987514">(804) 698-7514</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8046987514">(804) 698-7514</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S114">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Boysko38" alt="Photo of Jennifer B. Boysko" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S106">
+                                                Jennifer B. Boysko                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 38                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987538">(804) 698-7538</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7034370086">(703) 437-0086 </a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S106">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Carroll Foy33" alt="Photo of Jennifer D. Carroll Foy" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S117">
+                                                Jennifer D. Carroll Foy                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 33                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987533">(804) 698-7533</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <span class="text-muted">—</span>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S117">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Cifers10" alt="Photo of Luther Henry Cifers, III" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S132">
+                                                Luther Henry Cifers, III                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 10                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987510">(804) 698-7510</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8043720953">(804) 372-0953</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S132">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Craig19" alt="Photo of Christie New Craig" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S118">
+                                                Christie New Craig                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 19                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987519">(804) 698-7519</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7572045676">(757) 204-5676</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S118">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Deeds11" alt="Photo of R. Creigh Deeds" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S62">
+                                                R. Creigh Deeds                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 11                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987511">(804) 698-7511</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:4342965491">(434) 296-5491</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S62">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/DeSteph20" alt="Photo of Bill DeSteph" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S96">
+                                                Bill DeSteph                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 20                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987520">(804) 698-7520</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7573218180">(757) 321-8180</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S96">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Diggs24" alt="Photo of J.D. &quot;Danny&quot; Diggs" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S119">
+                                                J.D. "Danny" Diggs                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 24                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987524">(804) 698-7524</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7578887524">(757) 888-7524</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S119">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Durant27" alt="Photo of Tara A. Durant" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S120">
+                                                Tara A. Durant                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 27                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987527">(804) 698-7527</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <span class="text-muted">—</span>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S120">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Ebbin39" alt="Photo of Adam P. Ebbin" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S85">
+                                                Adam P. Ebbin                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 39                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987539">(804) 698-7539</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5713848957">(571) 384-8957</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S85">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Favola40" alt="Photo of Barbara A. Favola" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S86">
+                                                Barbara A. Favola                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 40                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987540">(804) 698-7540</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7037218582">(703) 721-8582</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S86">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/French1" alt="Photo of Timmy French" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S121">
+                                                Timmy French                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 1                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987501">(804) 698-7501</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5403258767">(540) 325-8767</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S121">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Hackworth5" alt="Photo of T. Travis Hackworth" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S112">
+                                                T. Travis Hackworth                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 5                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987505">(804) 698-7505</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:2763459112">(276) 345-9112</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S112">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Hashmi15" alt="Photo of Ghazala F. Hashmi" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S108">
+                                                Ghazala F. Hashmi                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 15                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987515">(804) 698-7515</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8046987515">(804) 698-7515</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S108">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Head3" alt="Photo of Christopher T. Head" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S122">
+                                                Christopher T. Head                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 3                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987503">(804) 698-7503</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5402832839">(540) 283-2839</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S122">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Jordan17" alt="Photo of Emily M. Jordan" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S116">
+                                                Emily M. Jordan                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 17                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987517">(804) 698-7517</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7572391213">(757) 239-1213</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S116">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Locke23" alt="Photo of Mamie E. Locke" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S67">
+                                                Mamie E. Locke                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 23                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987523">(804) 698-7523</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7578255880">(757) 825-5880</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S67">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Lucas18" alt="Photo of L. Louise Lucas" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S19">
+                                                L. Louise Lucas                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 18                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987518">(804) 698-7518</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7573978209">(757) 397-8209</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S19">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Marsden35" alt="Photo of David W. Marsden" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S80">
+                                                David W. Marsden                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 35                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987535">(804) 698-7535</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5712493037">(571) 249-3037</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S80">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/McDougle26" alt="Photo of Ryan T. McDougle" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S69">
+                                                Ryan T. McDougle                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 26                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987526">(804) 698-7526</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8047301026">(804) 730-1026</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S69">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/McPike29" alt="Photo of Jeremy S. McPike" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S98">
+                                                Jeremy S. McPike                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 29                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987529">(804) 698-7529</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5713160581">(571) 316-0581</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S98">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Mulchi9" alt="Photo of Tammy Brankley Mulchi" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S131">
+                                                Tammy Brankley Mulchi                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 9                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987509">(804) 698-7509</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:4343745129">(434) 374-5129</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S131">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Obenshain2" alt="Photo of Mark D. Obenshain" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S68">
+                                                Mark D. Obenshain                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 2                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987502">(804) 698-7502</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5404371451">(540) 437-1451</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S68">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Peake8" alt="Photo of Mark J. Peake" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S105">
+                                                Mark J. Peake                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 8                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987508">(804) 698-7508</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:4344553392">(434) 455-3392</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S105">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Pekarsky36" alt="Photo of Stella G. Pekarsky" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S124">
+                                                Stella G. Pekarsky                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 36                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987536">(804) 698-7536</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5712495907">(571) 249-5907</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S124">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Perry31" alt="Photo of Russet W. Perry" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S125">
+                                                Russet W. Perry                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 31                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987531">(804) 698-7531</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <span class="text-muted">—</span>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S125">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Pillion6" alt="Photo of Todd E. Pillion" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S111">
+                                                Todd E. Pillion                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 6                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987506">(804) 698-7506</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:2762201209">(276) 220-1209</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S111">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Reeves28" alt="Photo of Bryce E. Reeves" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S88">
+                                                Bryce E. Reeves                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 28                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987528">(804) 698-7528</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5406458440">(540) 645-8440</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S88">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Roem30" alt="Photo of Danica A. Roem" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S126">
+                                                Danica A. Roem                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 30                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987530">(804) 698-7530</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <span class="text-muted">—</span>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S126">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Rouse22" alt="Photo of Aaron R. Rouse" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S113">
+                                                Aaron R. Rouse                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 22                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987522">(804) 698-7522</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <span class="text-muted">—</span>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S113">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Salim37" alt="Photo of Saddam Azlan Salim" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S127">
+                                                Saddam Azlan Salim                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 37                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987537">(804) 698-7537</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <span class="text-muted">—</span>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S127">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Srinivasan32" alt="Photo of Kannan Srinivasan" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S133">
+                                                Kannan Srinivasan                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 32                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987532">(804) 698-7532</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8046987532">(804) 698-7532</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S133">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Stanley7" alt="Photo of William M. Stanley, Jr." class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S82">
+                                                William M. Stanley, Jr.                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 7                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987507">(804) 698-7507</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5408213066">(540) 821-3066</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S82">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Stuart25" alt="Photo of Richard H. Stuart" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S78">
+                                                Richard H. Stuart                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 25                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987525">(804) 698-7525</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8044938892">(804) 493-8892</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S78">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Sturtevant12" alt="Photo of Glen H. Sturtevant, Jr." class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S99">
+                                                Glen H. Sturtevant, Jr.                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 12                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987512">(804) 698-7512</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8046987512">(804) 698-7512</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S99">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Suetterlein4" alt="Photo of David R. Suetterlein" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S101">
+                                                David R. Suetterlein                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 4                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Republican                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987504">(804) 698-7504</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5403028486">(540) 302-8486</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S101">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Surovell34" alt="Photo of Scott A. Surovell" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S100">
+                                                Scott A. Surovell                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 34                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987534">(804) 698-7534</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:5712494484">(571) 249-4484</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S100">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/VanValkenburg16" alt="Photo of Schuyler T. VanValkenburg" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S129">
+                                                Schuyler T. VanValkenburg                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 16                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987516">(804) 698-7516</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:8042230669">(804) 223-0669</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S129">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="card senator-card">
+                        <div class="row g-0 align-items-stretch">
+                            <!-- Photo Column -->
+                            <div class="col-md-4 col-lg-3">
+                                <img src="./Senate Members - Virginia Senate_files/Williams Graves21" alt="Photo of Angelia Williams Graves" class="senator-photo" onerror="this.style.objectFit=&#39;contain&#39;;">
+                            </div>
+
+                            <!-- Info Column -->
+                            <div class="col-md-8 col-lg-9">
+                                <div class="card-body h-100 d-flex flex-column">
+                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                        <h5 class="card-title mb-1">
+                                            <a class="text-decoration-none" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S130">
+                                                Angelia Williams Graves                                            </a>
+                                        </h5>
+                                        <span class="senator-chip">
+                                            District 21                                        </span>
+                                    </div>
+
+                                    <p class="mb-2 senator-meta">
+                                        <span class="me-3">
+                                            <i class="fa-solid fa-people-group me-1 text-uva"></i>
+                                            <strong>Party:</strong> Democrat                                        </span>
+                                    </p>
+
+                                    <div class="row gy-1 senator-meta">
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>Capitol Office:</strong>
+                                                                                            <a href="tel:8046987521">(804) 698-7521</a>
+                                                                                    </div>
+                                        <div class="col-12 col-md-6">
+                                            <i class="fa-solid fa-phone me-1 text-uva"></i>
+                                            <strong>District:</strong>
+                                                                                            <a href="tel:7575244941">(757) 524-4941</a>
+                                                                                    </div>
+                                    </div>
+
+                                    <div class="mt-3 d-flex gap-2">
+                                        <a class="btn btn-sm btn-uva" href="https://apps.senate.virginia.gov/Senator/memberpage.php?id=S130">
+                                            <i class="fa-regular fa-id-badge me-1"></i> View Profile
+                                        </a>
+                                        
+                                        <!-- Add more quick links if desired -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+            </div>
+			
+			<!-- Sidebar -->
+				     <!-- Sidebar -->
+            <div class="col-lg-3 sidebar-sticky-wrapper">
+                <!-- Sidenav -->
+                <div class="sidebar-sticky">
+                    <div style="text-align: center;">
+                        <img src="./Senate Members - Virginia Senate_files/Seal2024.png" alt="Senate of Virginia Seal" class="img-fluid" style="max-width:80%;">
+                    <div><br>
+
+                    <div class="accordion-sidenav mb-4" style="text-align: left;">
+                        
+                        <div class="accordionButton">Membership</div>
+                        <div class="accordionContent">
+                            <nav>
+                                <a href="https://apps.senate.virginia.gov/Senator/DistrictListing1.php">District Addresses</a>
+                                <a href="https://www.virginiaredistricting.org/">District Maps</a>  
+                                <a href="https://apps.senate.virginia.gov/Senator/DownloadableListings.php" title="Downloadable Lists">Downloadable Lists</a>
+								<a href="https://apps.senate.virginia.gov/Senator/EmailListing.php" title="Email List">Email List</a>
+                               <!-- <a href="seatingchart.php" title="Seating Chart">Seating Chart</a>-->
+                                <a href="https://apps.senate.virginia.gov/Senator/GABListing.php" title="Senate of Virginia">Session Offices</a>
+                                <a href="https://apps.senate.virginia.gov/Senator/DistrictDescriptionListing.php" title="Senate of Virginia">Senate Districts</a>  
+                                <a href="https://apps.senate.virginia.gov/Senator/SeniorityListing.php" title="Senate of Virginia">Seniority List</a>
+                                <a href="https://apps.senate.virginia.gov/Senator/TelephoneListing.php" title="Senate of Virginia">Telephone List</a>
+                            </nav>
+                        </div>
+                        
+                        <div class="accordionButton">Leadership</div>
+                        <div class="accordionContent">
+                            <nav>
+                                <a href="https://apps.senate.virginia.gov/Senator/Leadership.php" title="Overview Leadership">Overview</a>
+                                <a href="https://apps.senate.virginia.gov/Senator/RepublicansListing.php" title="Republicans">Republicans</a>
+                                <a href="https://apps.senate.virginia.gov/Senator/DemocratsListing.php" title="Democrats">Democrats</a>
+                            </nav>
+                        </div>
+                        
+                        <div class="accordionButton">Committees</div>
+                        <div class="accordionContent">
+                            <nav>
+                                <a href="https://apps.senate.virginia.gov/Senator/Committees.php" title="Standing Committees">Standing Committees</a>
+                                <a href="https://apps.senate.virginia.gov/Senator/CommitteeMeetings.php">Upcoming Committee Meetings</a>
+                                <a href="https://apps.senate.virginia.gov/Portal/Resources/Comcal.pdf">Committee Chart</a>
+                                <!--<a href="dockets.php">Dockets</a>-->    
+                                <a href="https://apps.senate.virginia.gov/Senator/ComLegislation.php">Legislation</a>
+                            </nav>
+                        </div>
+                        
+                        <div class="accordionButton">Subcommittees</div>
+                        <div class="accordionContent">
+                            <nav>
+                                <a href="https://apps.senate.virginia.gov/Portal/Resources/Subcommittees.pdf">Subcommittees Listing (PDF)</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S01/committee-details">Agriculture, Conservation and Natural Resources</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S02/committee-details">Commerce and Labor</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S13/committee-details">Courts of Justice</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S04/committee-details">Education and Health</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S05/committee-details">Finance and Appropriations</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S12/committee-details">General Laws and Technology</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S07/committee-details">Local Government</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S08/committee-details">Privileges and Elections</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S09/committee-details">Rehabilitation and Social Services</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S10/committee-details">Rules</a>
+                                <a href="https://lis.virginia.gov/session-details/20261/committee-information/S11/committee-details">Transportation</a>
+                            </nav>
+                        </div>
+                        
+                        <div class="accordionButton">Floor Minutes</div>
+                        <div class="accordionContent">
+                            <nav>
+                                <a href="https://lis.virginia.gov/session-details/20261/minutes-list/senate">Floor Minutes</a>
+                            </nav>
+                        </div>
+                      
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+		 </div></div></div>
+		
+        <!-- /.row -->
+    <!-- /.container -->
+
+    <!-- Footer -->
+    <style>
+    .large {
+        color: #b6e0e3;
+    }
+</style>
+
+<footer id="colophon" class="footer" role="contentinfo" style="font-size: 1.2em;">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <!-- Logo + Visit/Contact -->
+      <div class="col-12 col-lg-4">
+        <div class="d-flex align-items-start gap-3">
+          <a href="https://vga.virginia.gov/" class="d-inline-block">
+            <img src="./Senate Members - Virginia Senate_files/vga-logomark.png" alt="Virginia General Assembly" class="img-fluid" style="max-height:56px" loading="lazy">
+          </a>
+          <div>
+            <h6 class="text-uppercase large fw-semibold mb-1">Visit</h6>
+            <address class="mb-3">
+              <a href="https://maps.app.goo.gl/eWnWTwW1jWWzvHaw9" target="_blank" rel="noopener noreferrer" class="link-body-emphasis text-decoration-none">
+                1000 Bank Street<br>Richmond, VA 23219
+              </a>
+            </address>
+
+            <h6 class="text-uppercase large fw-semibold mb-1">Contact</h6>
+            <p class="mb-0">
+              <a href="tel:+18046981788" class="link-body-emphasis text-decoration-underline">
+                (804) 698-1788
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Link Columns -->
+      <div class="col-12 col-lg-8">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <h6 class="text-uppercase large fw-semibold mb-2">Visit</h6>
+            <ul class="nav flex-column small">
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/visit/guided-virtual-tours/">Guided &amp; Virtual Tours</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/visit/about-capitol/">About the Capitol</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/visit/visiting/">Visiting</a></li>
+              <li class="nav-item mb-0"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/visit/capitol-foundation/">Capitol Foundation</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <h6 class="text-uppercase large fw-semibold mb-2">Engage</h6>
+            <ul class="nav flex-column small">
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/engage/members-and-committees/">Members &amp; Committees</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/engage/meeting-calendars-schedules/">Meeting Calendars &amp; Schedules</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/engage/participation-public-comment/">Participation &amp; Public Comment</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/engage/visiting-gab/">GAB in Session</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/engage/live-streaming-archives/">Live Streaming &amp; Archives</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/engage/resources/">Resources</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/learn/elections/">Elections</a></li>
+              <li class="nav-item mb-0"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/learn/redistricting/">Redistricting</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <h6 class="text-uppercase large fw-semibold mb-2">Learn</h6>
+            <ul class="nav flex-column small">
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/learn/legislative-process/">Legislative Process</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/learn/glossary-legislative-terms/">Glossary &amp; Legislative Terms</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/learn/capitol-classroom/">Capitol Classroom</a></li>
+              <li class="nav-item mb-0"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/learn/budget-process/">Budget Process</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <h6 class="text-uppercase large fw-semibold mb-2">About</h6>
+            <ul class="nav flex-column small">
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/about/virginias-legislature/">Virginia’s Legislature</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/about/house/">House</a></li>
+              <li class="nav-item mb-2"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/about/senate/">Senate</a></li>
+              <li class="nav-item mb-0"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/about/state-budget/">State Budget</a></li>
+              <li class="nav-item mb-0"><a class="nav-link p-0 link-body-emphasis" href="https://vga.virginia.gov/about/legislative-agencies/">Legislative Agencies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- /Link Columns -->
+    </div>
+  </div>
+
+  <div class="border-top">
+    <div class="container py-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+      <div class="large">© 2025 Virginia General Assembly</div>
+      <ul class="nav large">
+        <li class="nav-item"><a class="nav-link px-0 me-md-3 link-body-emphasis" href="https://vga.virginia.gov/help/terms-of-service/">Terms of Service</a>&nbsp;</li>
+        <li class="nav-item"><a class="nav-link px-0 me-md-3 link-body-emphasis" href="https://vga.virginia.gov/help/privacy/">Privacy</a>&nbsp;</li>
+        <li class="nav-item"><a class="nav-link px-0 link-body-emphasis" href="https://vga.virginia.gov/help/foia/">FOIA</a>&nbsp;</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+    <!-- Bootstrap JS -->
+    <script src="./Senate Members - Virginia Senate_files/popper.min.js.download"></script>
+    <script src="./Senate Members - Virginia Senate_files/bootstrap.min.js.download"></script>
+
+    <!-- Accordion + sticky helper -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Accordion behavior
+            const accordionButtons = document.querySelectorAll('.accordionButton');
+            accordionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const content = this.nextElementSibling;
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        document.querySelectorAll('.accordionContent').forEach(item => {
+                            if (item !== content) {
+                                item.style.maxHeight = null;
+                                item.previousElementSibling.classList.remove('active');
+                            }
+                        });
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // Sticky offset adjustment on scroll
+            window.addEventListener('scroll', function() {
+                const sidebar = document.querySelector('.sidebar-sticky');
+                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                if (!sidebar) return;
+                if (window.pageYOffset > navbarHeight) {
+                    sidebar.style.top = '20px';
+                } else {
+                    sidebar.style.top = (120 - window.pageYOffset) + 'px';
+                }
+            });
+        });
+    </script>
+
+
+</body></html>
